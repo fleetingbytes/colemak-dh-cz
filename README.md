@@ -2,7 +2,7 @@
 
 This repository provides the layout definition file for the [X Window System][x].
 
-In the following I present the standard `us(colemak_dh)` layout provided with the X Window System and then my modification of it, `cz(colemak_dh_cz)`, which makes all the Czech characters easier to type.
+In the following I present the standard `us(colemak_dh)` layout provided with the X Window System and then my modification of it, `cz_colemak(colemak_dh_cz)`, which makes all the Czech characters easier to type.
 
 The ASCII diagrams of keyboard layouts below show the basic keyboard keys with their four layers of mappings for each key like this:
 
@@ -126,17 +126,17 @@ Note: In the following overview the target key locations are named after their s
 
 ## Installation
 
-To install the keyboard layout, just copy the file `xkb/symbols/cz` to your local xkb directory, e.g.:
+To install the keyboard layout, just copy the file `xkb/symbols/cz_colemak` to your local xkb directory, e.g.:
 
 ```bash
 git clone https://github.com/fleetingbytes/colemak-dh-cz.git
 cd colemak-dh-cz
-mkdir -p $XDG_CONFIG_HOME/xkb/symbols/cz  # assuming $XDG_CONFIG_HOME is set
-cp xkb/symbols/cz $XDG_CONFIG_HOME/xkb/symbols
+mkdir -p $XDG_CONFIG_HOME/xkb/symbols/cz_colemak  # assuming $XDG_CONFIG_HOME is set
+cp xkb/symbols/cz_colemak $XDG_CONFIG_HOME/xkb/symbols
 ```
 If you plan to keep the local clone of this repository, you may as well create a symbolic link to it in your xkb directory, so instead of the final `cp` command you can create a link like this:
 ```bash
-ln -fs $(pwd)/xkb/symbols/cz $XDG_CONFIG_HOME/xkb/symbols/cz
+ln -fs $(pwd)/xkb/symbols/cz_colemak $XDG_CONFIG_HOME/xkb/symbols/cz_colemak
 ```
 
 ## Use
@@ -144,8 +144,8 @@ ln -fs $(pwd)/xkb/symbols/cz $XDG_CONFIG_HOME/xkb/symbols/cz
 Load the keyboard layout like this:
 
 ```bash
-setxkbmap -I "$XDG_CONFIG_HOME/xkb" -model pc105 -layout cz -variant colemak_dh_cz -print | \
-xkbcomp -w0 -I "$XDG_CONFIG_HOME/xkb" - "$DISPLAY"
+setxkbmap -I "$XDG_CONFIG_HOME/xkb" -model pc105 -layout cz_colemak -variant colemak_dh_cz -print | \
+        xkbcomp -w0 -I "$XDG_CONFIG_HOME/xkb" - "$DISPLAY"
 ```
 
 Although, you are probably going to use it in alternation with your other layout, e.g. with the standard `us(colemak_dh)`:
@@ -153,12 +153,12 @@ Although, you are probably going to use it in alternation with your other layout
 ```bash
 setxkbmap -I "$XDG_CONFIG_HOME/xkb" \
           -model pc105 \
-          -layout us,cz \
+          -layout us,cz_colemak \
           -variant colemak_dh,colemak_dh_cz \
           -option caps:escape_shifted_capslock \
           -option grp:alt_shift_toggle \
           -print | \
-xkbcomp -w0 -I "$XDG_CONFIG_HOME/xkb" - "$DISPLAY"
+        xkbcomp -w0 -I "$XDG_CONFIG_HOME/xkb" - "$DISPLAY"
 ```
 
 The above command is also ready to be added to your `~/.xinitrc` or `~/.xsession` (before the `exec`) to load these keyboard layouts when X starts.
